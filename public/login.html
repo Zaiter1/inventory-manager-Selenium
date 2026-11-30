@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | Inventory Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Inventory Manager</h1>
+        <p>Sistema de gestión de inventario</p>
+    </header>
+
+    <main class="login-contenedor">
+        <section class="card">
+            <h2>Iniciar sesión</h2>
+
+            <form id="formLogin">
+                <div class="campo-login">
+                    <label for="usuario">Usuario</label>
+                    <input type="text" id="usuario"
+                        maxlength="30" required>
+                </div>
+
+                <div class="campo-login">
+                    <label for="contrasena">Contraseña</label>
+                    <input type="password" id="contrasena"
+                        minlength="8" maxlength="30" required>
+                </div>
+
+                <button type="submit" id="btnLogin">
+                    Iniciar sesión
+                </button>
+            </form>
+
+            <p id="mensajeLogin" role="alert"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Miguel Zaiter - 2025-0928 | Programación III</p>
+    </footer>
+
+    <script src="login.js"></script>
+</body>
+</html>
