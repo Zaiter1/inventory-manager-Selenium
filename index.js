@@ -2,11 +2,117 @@
 const express = require('express')
 const fs = require('fs')
 const path = require('path')
+const session = require('express-session')
+const crypto = require('crypto')
 
 const app = express()
 const PORT = 3000
 
 app.use(express.json())
+
+// Configuracion de las sesiones
+app.use(session({
+    secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex'),
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        sameSite: 'lax',
+        maxAge: 60 * 60 * 1000
+    }
+}))
+
+// Credenciales de demostracion para las pruebas
+const usuarioValido = 'admin'
+const contrasenaValida = 'Admin123'
+
+// POST - Iniciar sesion
+app.post('/login', (req, res) => {
+    const { usuario, contrasena } = req.body
+
+    if (
+        typeof usuario !== 'string' ||
+        typeof contrasena !== 'string' ||
+        usuario.trim() === '' ||
+        usuario.length > 30 ||
+        contrasena.length < 8 ||
+        contrasena.length > 30
+    ) {
+        return res.status(400).json({
+            mensaje: 'Datos de inicio de sesion invalidos'
+        })
+    }
+
+    if (
+        usuario !== usuarioValido ||
+        contrasena !== contrasenaValida
+    ) {
+        return res.status(401).json({
+            mensaje: 'Usuario o contraseña incorrectos'
+        })
+    }
+
+    req.session.regenerate(error => {
+        if (error) {
+            return res.status(500).json({
+                mensaje: 'Error al iniciar sesion'
+            })
+        }
+
+        req.session.usuario = usuario
+
+        req.session.save(error => {
+            if (error) {
+                return res.status(500).json({
+                    mensaje: 'Error al guardar la sesion'
+                })
+            }
+
+            res.json({
+                mensaje: 'Inicio de sesion correcto'
+            })
+        })
+    })
+})
+
+// POST - Cerrar sesion
+app.post('/logout', (req, res) => {
+    req.session.destroy(error => {
+        if (error) {
+            return res.status(500).json({
+                mensaje: 'Error al cerrar sesion'
+            })
+        }
+
+        res.clearCookie('connect.sid')
+
+        res.json({
+            mensaje: 'Sesion cerrada correctamente'
+        })
+    })
+})
+
+// Proteger las rutas del inventario
+app.use('/productos', (req, res, next) => {
+    if (!req.session.usuario) {
+        return res.status(401).json({
+            mensaje: 'Debes iniciar sesion'
+        })
+    }
+
+    next()
+})
+
+// Proteger la pagina principal
+app.get(['/', '/index.html'], (req, res) => {
+    if (!req.session.usuario) {
+        return res.redirect('/login.html')
+    }
+
+    res.sendFile(path.join(__dirname, 'public', 'index.html'))
+})
+
+// Archivos estaticos
 app.use(express.static(path.join(__dirname, 'public')))
 
 const dataPath = path.join(__dirname, 'productos.json')
