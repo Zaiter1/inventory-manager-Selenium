@@ -1,0 +1,250 @@
+﻿Resumen,Clave de incidencia,Tipo de Incidencia,Estado,Clave del proyecto,Nombre del proyecto,Prioridad,Creada,Actualizada,Etiquetas,Etiquetas,Etiquetas,Descripción,Categoría del estado
+HU-01 - Iniciar sesión,IMS-1,Historia,Listo,IMS,Inventory Manager - Selenium,High,30/nov/26 9:05 PM,01/dic/26 2:06 AM,hu-01,login,Selenium,"*Historia de usuario*
+
+Como usuario del sistema Inventory Manager, quiero iniciar sesión mediante un usuario y una contraseña para acceder de manera autorizada a las funcionalidades de gestión del inventario.
+
+*Criterios de aceptación*
+
+* CA-01: El sistema debe permitir el inicio de sesión con credenciales válidas.
+* CA-02: El sistema debe redirigir al usuario autenticado a la página principal del inventario.
+* CA-03: La contraseña debe tener entre 8 y 30 caracteres.
+* CA-04: El sistema debe proteger las rutas del inventario contra accesos no autorizados.
+
+*Criterios de rechazo*
+
+* CR-01: El sistema debe rechazar las credenciales incorrectas.
+* CR-02: El sistema debe impedir el inicio de sesión con campos obligatorios vacíos.
+* CR-03: El sistema debe rechazar contraseñas inferiores a 8 caracteres o superiores a 30 caracteres.
+
+*Escenarios de prueba*
+
+*CP-01 — Camino feliz*
+
+* Usuario: admin
+* Contraseña: Admin123
+* Resultado esperado: acceso exitoso a la página principal del inventario.
+
+*CP-02 — Camino negativo*
+
+* Usuario: admin
+* Contraseña: Incorrecta123
+* Resultado esperado: mostrar el mensaje «Usuario o contraseña incorrectos» e impedir el acceso al inventario.
+
+*CP-03 — Prueba de límites*
+
+* Usuario: admin
+* Contraseña: 1234567
+* Resultado esperado: rechazar el inicio de sesión por introducir una contraseña de 7 caracteres, inferior al mínimo permitido de 8.
+
+*Automatización:* Selenium WebDriver.
+
+*Estado de las pruebas automatizadas:* Ejecutadas: 7 exitosas, 0 fallidas.",Listo
+HU-02 - Registrar productos,IMS-2,Historia,Listo,IMS,Inventory Manager - Selenium,High,30/nov/26 9:13 PM,01/dic/26 2:06 AM,hu-02,registro,Selenium,"*Historia de usuario*
+
+Como usuario autenticado del sistema Inventory Manager, quiero registrar productos indicando su nombre, precio y cantidad para mantener actualizado el inventario.
+
+*Criterios de aceptación*
+
+* CA-01: El sistema debe permitir registrar productos con datos válidos.
+* CA-02: El nombre del producto debe ser obligatorio y no contener únicamente espacios en blanco.
+* CA-03: El precio debe ser mayor o igual a RD$ 0.01.
+* CA-04: La cantidad debe ser un número entero mayor o igual a cero.
+* CA-05: El sistema debe mostrar el producto registrado en la tabla del inventario.
+* CA-06: El sistema debe mostrar el mensaje «Producto registrado correctamente».
+
+*Criterios de rechazo*
+
+* CR-01: El sistema debe impedir el registro de productos con campos obligatorios vacíos.
+* CR-02: El sistema debe rechazar precios iguales a cero o negativos.
+* CR-03: El sistema debe rechazar cantidades negativas o decimales.
+* CR-04: El sistema no debe almacenar productos con datos inválidos.
+
+*Escenarios de prueba*
+
+Precondición: El usuario debe haber iniciado sesión correctamente.
+
+*CP-04 — Camino feliz*
+
+* Nombre: Teclado inalámbrico
+* Precio: 1500
+* Cantidad: 10
+* Resultado esperado: registrar el producto correctamente, mostrarlo en la tabla y presentar el mensaje de confirmación.
+
+*CP-05 — Camino negativo*
+
+* Nombre: Mouse óptico
+* Precio: -500
+* Cantidad: 10
+* Resultado esperado: impedir el registro debido al precio negativo y no agregar el producto al inventario.
+
+*CP-06 — Prueba de límites*
+
+* Nombre: Producto de prueba límite
+* Precio: 0.01
+* Cantidad: 0
+* Resultado esperado: registrar correctamente el producto con los valores mínimos permitidos y mostrar el indicador «Stock bajo».
+
+*Automatización:* Selenium WebDriver.
+
+*Estado de las pruebas automatizadas:* 9 pruebas ejecutadas, 9 exitosas y 0 fallidas.",Listo
+HU-03 - Consultar productos,IMS-3,Historia,Listo,IMS,Inventory Manager - Selenium,High,30/nov/26 9:17 PM,01/dic/26 2:06 AM,consulta,hu-03,Selenium,"*Historia de usuario*
+
+Como usuario autenticado del sistema Inventory Manager, quiero consultar y buscar los productos registrados en el inventario para conocer su disponibilidad, precio, cantidad y valor total.
+
+*Criterios de aceptación*
+
+* CA-01: El sistema debe mostrar los productos registrados en una tabla.
+* CA-02: El sistema debe mostrar el nombre, precio y cantidad de cada producto.
+* CA-03: El sistema debe permitir buscar productos por nombre, independientemente de las mayúsculas y minúsculas.
+* CA-04: El sistema debe permitir limpiar la búsqueda y visualizar nuevamente todos los productos.
+* CA-05: El sistema debe mostrar el total de productos registrados.
+* CA-06: El sistema debe calcular y mostrar correctamente el valor total del inventario.
+* CA-07: El sistema debe mostrar el indicador «Stock bajo» cuando la cantidad de un producto sea menor o igual a 5.
+
+*Criterios de rechazo*
+
+* CR-01: El sistema no debe mostrar productos que no coincidan con el criterio de búsqueda.
+* CR-02: El sistema debe mostrar el mensaje «No se encontraron productos» cuando la búsqueda no tenga coincidencias.
+* CR-03: El sistema debe mostrar el mensaje «No hay productos registrados» cuando el inventario esté vacío.
+* CR-04: El sistema debe impedir la consulta del inventario a usuarios no autenticados.
+
+*Escenarios de prueba*
+
+Precondición: El usuario debe haber iniciado sesión correctamente. Los datos del inventario deben prepararse según cada escenario.
+
+*CP-07 — Camino feliz*
+
+* Producto registrado: Teclado inalámbrico.
+* Precio: 1500.
+* Cantidad: 10.
+* Búsqueda: teclado.
+* Resultado esperado: visualizar el producto correspondiente con su nombre, precio y cantidad correctos.
+
+*CP-08 — Camino negativo*
+
+* Búsqueda: Impresora inexistente.
+* Resultado esperado: mostrar el mensaje «No se encontraron productos» sin presentar productos que no coincidan con la búsqueda.
+
+*CP-09 — Prueba de límites*
+
+* Producto 1: Mouse óptico, cantidad 5.
+* Producto 2: Monitor, cantidad 6.
+* Resultado esperado: mostrar el indicador «Stock bajo» únicamente en el producto cuya cantidad sea igual a 5.
+
+*Automatización:* Selenium WebDriver.
+
+*Estado de las pruebas automatizadas:* 9 pruebas ejecutadas, 9 exitosas y 0 fallidas.",Listo
+HU-04 - Actualizar productos,IMS-4,Historia,Listo,IMS,Inventory Manager - Selenium,High,30/nov/26 9:20 PM,01/dic/26 2:06 AM,actualizacion,hu-04,Selenium,"*Historia de usuario*
+
+Como usuario autenticado del sistema Inventory Manager, quiero modificar los datos de los productos registrados para mantener actualizada la información del inventario.
+
+*Criterios de aceptación*
+
+* CA-01: El sistema debe permitir seleccionar un producto existente mediante el botón «Editar».
+* CA-02: El sistema debe cargar los datos actuales del producto en el formulario de edición.
+* CA-03: El sistema debe permitir modificar el nombre, precio y cantidad del producto con datos válidos.
+* CA-04: El sistema debe mostrar los datos actualizados en la tabla del inventario.
+* CA-05: El sistema debe mostrar el mensaje «Producto actualizado correctamente».
+* CA-06: El sistema debe permitir cancelar la edición sin modificar los datos originales.
+* CA-07: El sistema debe actualizar el valor total del inventario después de guardar los cambios.
+
+*Criterios de rechazo*
+
+* CR-01: El sistema debe impedir la actualización de productos con campos obligatorios vacíos.
+* CR-02: El sistema debe rechazar precios iguales a cero o negativos.
+* CR-03: El sistema debe rechazar cantidades negativas o decimales.
+* CR-04: El sistema debe conservar los datos originales cuando la actualización sea inválida o se cancele.
+* CR-05: El sistema debe impedir la actualización de productos a usuarios no autenticados.
+
+*Escenarios de prueba*
+
+Precondición: El usuario debe haber iniciado sesión correctamente y debe existir un producto registrado.
+
+*CP-10 — Camino feliz*
+
+Datos originales:
+
+* Nombre: Teclado inalámbrico.
+* Precio: 1500.
+* Cantidad: 10.
+
+Datos modificados:
+
+* Nombre: Teclado mecánico.
+* Precio: 2500.
+* Cantidad: 15.
+
+Resultado esperado: actualizar correctamente el producto, mostrar los nuevos datos en la tabla y presentar el mensaje «Producto actualizado correctamente».
+
+*CP-11 — Camino negativo*
+
+* Seleccionar un producto existente.
+* Modificar su cantidad a -1.
+* Presionar «Guardar cambios».
+
+Resultado esperado: impedir la actualización debido a la cantidad negativa y conservar los datos originales del producto.
+
+*CP-12 — Prueba de límites*
+
+* Seleccionar un producto existente.
+* Modificar su precio a 0.01.
+* Modificar su cantidad a 0.
+* Presionar «Guardar cambios».
+
+Resultado esperado: actualizar correctamente el producto con los valores mínimos permitidos y mostrar el indicador «Stock bajo».
+
+*Automatización:* Selenium WebDriver.
+
+*Estado de las pruebas automatizadas:* 11 pruebas ejecutadas, 11 exitosas y 0 fallidas.",Listo
+HU-05 - Eliminar productos,IMS-5,Historia,Listo,IMS,Inventory Manager - Selenium,High,30/nov/26 9:22 PM,01/dic/26 2:06 AM,eliminacion,hu-05,Selenium,"*Historia de usuario*
+
+Como usuario autenticado del sistema Inventory Manager, quiero eliminar productos registrados que ya no sean necesarios para mantener el inventario actualizado y evitar información innecesaria.
+
+*Criterios de aceptación*
+
+* CA-01: El sistema debe permitir seleccionar un producto existente mediante el botón «Eliminar».
+* CA-02: El sistema debe mostrar un mensaje de confirmación antes de eliminar el producto.
+* CA-03: El sistema debe eliminar el producto cuando el usuario confirme la operación.
+* CA-04: El sistema debe actualizar la tabla y el contador de productos registrados.
+* CA-05: El sistema debe mostrar el mensaje «Producto eliminado correctamente».
+* CA-06: El sistema debe actualizar el valor total del inventario después de la eliminación.
+* CA-07: El sistema debe mostrar el mensaje «No hay productos registrados» cuando se elimine el último producto del inventario.
+
+*Criterios de rechazo*
+
+* CR-01: El sistema no debe eliminar el producto si el usuario cancela la confirmación.
+* CR-02: El sistema debe conservar los datos originales cuando se cancele la eliminación.
+* CR-03: El sistema debe rechazar la eliminación de productos inexistentes.
+* CR-04: El sistema debe impedir la eliminación de productos a usuarios no autenticados.
+
+*Escenarios de prueba*
+
+Precondición: El usuario debe haber iniciado sesión correctamente y debe existir al menos un producto registrado.
+
+*CP-13 — Camino feliz*
+
+* Producto registrado: Teclado inalámbrico.
+* Presionar el botón «Eliminar».
+* Aceptar el mensaje de confirmación.
+
+Resultado esperado: eliminar correctamente el producto, actualizar la tabla y mostrar el mensaje «Producto eliminado correctamente».
+
+*CP-14 — Camino negativo*
+
+* Seleccionar un producto existente.
+* Presionar el botón «Eliminar».
+* Cancelar el mensaje de confirmación.
+
+Resultado esperado: conservar el producto y sus datos originales sin realizar modificaciones en el inventario.
+
+*CP-15 — Prueba de límites*
+
+* Cantidad de productos registrados en el inventario: 1.
+* Seleccionar el único producto registrado.
+* Presionar «Eliminar» y confirmar la operación.
+
+Resultado esperado: eliminar el último producto, mostrar el mensaje «No hay productos registrados», establecer el contador de productos en 0 y el valor total del inventario en RD$ 0.00.
+
+*Automatización:* Selenium WebDriver.
+
+*Estado de las pruebas automatizadas:* 6 pruebas ejecutadas, 6 exitosas y 0 fallidas.",Listo
