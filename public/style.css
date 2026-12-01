@@ -147,3 +147,29 @@ footer {
     border-radius: 5px;
     font-weight: bold;
 }
+
+
+/* Inicio de sesión */
+.login-contenedor {
+    max-width: 450px;
+    margin: 60px auto;
+}
+
+.campo-login {
+    margin-bottom: 20px;
+}
+
+#btnLogin {
+    width: 100%;
+    font-size: 15px;
+}
+
+#mensajeLogin {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+#btnCerrarSesion {
+    background-color: #dc2626;
+    margin-top: 15px;
+}

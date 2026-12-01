@@ -228,5 +228,19 @@ document.getElementById('btnLimpiarBusqueda').addEventListener('click', () => {
     buscarProducto.focus()
 })
 
+// Cerrar sesion
+document.getElementById('btnCerrarSesion').addEventListener('click', async () => {
+    try {
+        await solicitar('/logout', {
+            method: 'POST'
+        })
+
+        window.location.replace('/login.html')
+
+    } catch (error) {
+        mostrarMensaje(error.message, true)
+    }
+})
+
 // Cargar productos al iniciar
 cargarProductos()
