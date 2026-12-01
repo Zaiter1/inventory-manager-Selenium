@@ -1,7 +1,7 @@
 {
-  "name": "inventory-manager",
+  "name": "inventory-manager-selenium",
   "version": "1.0.0",
-  "description": "Sistema CRUD de inventario aplicando Git Flow - Programación III.",
+  "description": "Sistema CRUD de inventario con pruebas automatizadas utilizando Selenium WebDriver, Mocha, Chai y Mochawesome - Programación III.",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
@@ -9,16 +9,25 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Zaiter1/inventory-manager.git"
+    "url": "git+https://github.com/Zaiter1/inventory-manager-Selenium.git"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "selenium",
+    "webdriver",
+    "mocha",
+    "chai",
+    "mochawesome",
+    "testing",
+    "crud",
+    "git-flow"
+  ],
+  "author": "Miguel Zaiter",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/Zaiter1/inventory-manager/issues"
+    "url": "https://github.com/Zaiter1/inventory-manager-Selenium/issues"
   },
-  "homepage": "https://github.com/Zaiter1/inventory-manager#readme",
+  "homepage": "https://github.com/Zaiter1/inventory-manager-Selenium#readme",
   "dependencies": {
     "express": "^5.3.0",
     "express-session": "^1.19.0"
