@@ -6,7 +6,7 @@ const session = require('express-session')
 const crypto = require('crypto')
 
 const app = express()
-const PORT = 3000
+const PORT = process.env.PORT || 3000
 
 app.use(express.json())
 
@@ -115,7 +115,7 @@ app.get(['/', '/index.html'], (req, res) => {
 // Archivos estaticos
 app.use(express.static(path.join(__dirname, 'public')))
 
-const dataPath = path.join(__dirname, 'productos.json')
+const dataPath = process.env.DATA_PATH || path.join(__dirname, 'productos.json')
 
 // Validacion de los datos de productos
 function validarProducto(nombre, precio, cantidad) {
@@ -124,7 +124,7 @@ function validarProducto(nombre, precio, cantidad) {
         nombre.trim() !== '' &&
         typeof precio === 'number' &&
         Number.isFinite(precio) &&
-        precio > 0 &&
+        precio >= 0.01 &&
         Number.isInteger(cantidad) &&
         cantidad >= 0
     )
